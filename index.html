@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="习近平新时代中国特色社会主义思想概论 · 刷题与知识点背诵工具">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>习概刷题</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="head">
+    <h1>习概刷题</h1>
+    <p class="sub">习近平新时代中国特色社会主义思想概论 · 题库与知识点背诵</p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="chip active" data-view="quiz">刷题</button>
+    <button class="chip" data-view="short">简答</button>
+    <button class="chip" data-view="recite">背诵</button>
+  </nav>
+
+  <!-- 模块一：刷题（单选 / 多选 / 判断） -->
+  <section id="view-quiz" class="view">
+    <div class="stats">
+      <div class="cell"><div class="v"><b id="stDone">0</b><span class="tt" id="stTotal"></span></div><span class="lb">已刷</span></div>
+      <div class="cell"><div class="v"><b id="stRight">0</b></div><span class="lb">答对</span></div>
+      <div class="cell"><div class="v"><b id="stWrong">0</b></div><span class="lb">答错</span></div>
+      <div class="cell"><div class="v"><b id="stRate">—</b></div><span class="lb">正确率</span></div>
+    </div>
+
+    <div class="toolbar" id="quizChips"></div>
+
+    <div class="progress"><i class="bar" id="qBar"></i></div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="qno" id="qNo"></span>
+        <span class="badge" id="qBadge"></span>
+      </div>
+      <div class="qtext" id="qText"></div>
+      <div class="options" id="qOpts"></div>
+
+      <div class="feedback" id="qFeed" hidden>
+        <div class="fhead" id="qFeedTitle"></div>
+        <p class="fans" id="qFeedAns" hidden></p>
+      </div>
+
+      <div class="explain" id="qExp" hidden>
+        <span class="exp-tag">解析</span>
+        <p class="exp-row" id="qExpRow"></p>
+      </div>
+    </div>
+
+    <footer class="foot" id="footQuiz"></footer>
+  </section>
+
+  <!-- 模块二：简答（题与答案同屏，手动切换） -->
+  <section id="view-short" class="view" hidden>
+    <div class="progress"><i class="bar" id="sBar"></i></div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="qno" id="sNo"></span>
+        <span class="badge">简答</span>
+      </div>
+      <div class="qtext" id="sText"></div>
+      <div class="explain answer">
+        <span class="exp-tag">参考答案</span>
+        <div class="exp-row" id="sAnsRow"></div>
+      </div>
+    </div>
+
+    <footer class="foot" id="footShort"></footer>
+  </section>
+
+  <!-- 模块三：知识背诵（一个知识点一页，手动切换） -->
+  <section id="view-recite" class="view" hidden>
+    <div class="toolbar" id="recChips"></div>
+
+    <div class="progress"><i class="bar" id="rBar"></i></div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="qno" id="rNo"></span>
+        <span class="badge">知识点</span>
+      </div>
+      <div class="pt-label" id="rLabel"></div>
+      <div class="pt-title" id="rTitle"></div>
+      <div class="pt-body" id="rBody"></div>
+    </div>
+
+    <footer class="foot" id="footRecite"></footer>
+  </section>
+
+</div>
+
+<!-- 底部固定操作条 -->
+<div class="actions" id="actions">
+  <button class="btn subtle" id="prevBtn">上一题</button>
+  <button class="btn" id="confirmBtn" hidden disabled>提交答案</button>
+  <button class="btn" id="nextBtn">下一题</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

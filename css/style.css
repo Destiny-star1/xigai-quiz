@@ -1,0 +1,235 @@
+/* =========================================================
+   习概刷题 UI —— 依据《导考刷题（quiz-pwa）UI 设计手册》规范
+   纯黑白灰 + 唯一一点粉（仅黑猫）；细描边 + 圆角 + 留白 + 字重
+   ========================================================= */
+
+:root{
+  --ink-0:#000000;          /* 纯黑主色 */
+  --paper:#ffffff;          /* 纯白底 */
+  --hair:2px;               /* 常规细描边 */
+  --hair-thin:1.5px;        /* 更细描边 */
+  --r-card:26px;            /* 主卡片圆角基准 */
+  --r-bubble:20px;          /* 气泡框圆角 */
+  --r-pill:999px;           /* 全圆角胶囊 */
+  --r-sm:12px;              /* 小圆角 */
+  --pink:#ff9aa2;           /* 唯一彩色，仅黑猫 */
+  --cat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M97%2042c13-5%2017-19%2013-31%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2234%22%20width%3D%2276%22%20height%3D%2272%22%20rx%3D%2236%22%20fill%3D%22%23000%22%2F%3E%3Cpath%20d%3D%22M33%2048V15l22%2015z%22%20fill%3D%22%23000%22%2F%3E%3Cpath%20d%3D%22M87%2048V15L65%2030z%22%20fill%3D%22%23000%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2266%22%20r%3D%226.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2266%22%20r%3D%226.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2281%22%20r%3D%228%22%20fill%3D%22%23ff9aa2%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2281%22%20r%3D%228%22%20fill%3D%22%23ff9aa2%22%2F%3E%3Cpath%20d%3D%22M54%2078l6%208%206-8z%22%20fill%3D%22%23ff9aa2%22%2F%3E%3Cpath%20d%3D%22M4%2074h16M7%2065l13%207M4%2083h16%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M116%2074h-16M113%2065l-13%207M116%2083h-16%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");     /* 黑猫内联 SVG，全站复用 */
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink-0);
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit;}
+[hidden]{display:none!important;}
+
+/* ---------- 布局容器 ---------- */
+.app{
+  max-width:640px;margin:0 auto;
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 标题区 ---------- */
+h1{
+  display:flex;align-items:center;gap:9px;
+  font-size:17px;line-height:1.3;font-weight:700;
+}
+h1::before{
+  content:"";width:26px;height:26px;flex:none;
+  background:var(--cat) center/contain no-repeat;
+}
+.sub{margin-top:6px;font-size:11px;line-height:1.4;color:var(--ink-0);opacity:.55;}
+
+/* ---------- 顶部页签 ---------- */
+.tabs{display:flex;gap:8px;margin-top:14px;}
+.tabs .chip{
+  height:34px;padding:0 20px;font-size:12px;font-weight:600;
+  border:var(--hair-thin) solid var(--ink-0);border-radius:var(--r-pill);
+  background:#fff;cursor:pointer;transition:all .15s ease;
+}
+.tabs .chip:hover{background:#f5f5f5;}
+.tabs .chip.active{background:var(--ink-0);border-color:var(--ink-0);color:#fff;}
+
+/* ---------- 数据卡（四合一） ---------- */
+.stats{
+  display:flex;margin-top:14px;
+  border:var(--hair-thin) solid var(--ink-0);border-radius:16px;
+  background:#fff;overflow:hidden;
+}
+.stats .cell{flex:1 1 0;position:relative;padding:11px 0 9px;text-align:center;}
+.stats .cell + .cell::before{
+  content:"";position:absolute;left:0;top:13px;bottom:13px;width:1px;background:#e5e5e5;
+}
+.stats .v{font-size:19px;line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums;}
+.stats .v .tt{font-size:11px;font-weight:400;opacity:.5;}
+.stats .lb{display:block;margin-top:3px;font-size:10px;line-height:1.3;opacity:.5;}
+
+/* ---------- 筛选胶囊 ---------- */
+.toolbar{
+  display:flex;flex-wrap:nowrap;gap:6px;margin-top:12px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.toolbar::-webkit-scrollbar{display:none;}
+.toolbar .chip{
+  flex:none;height:30px;padding:0 10px;font-size:11px;
+  display:inline-flex;align-items:center;gap:4px;
+  border:var(--hair-thin) solid var(--ink-0);border-radius:15px;
+  background:#fff;cursor:pointer;transition:all .15s ease;
+}
+.toolbar .chip:hover{background:#f5f5f5;}
+.toolbar .chip .n{font-size:9px;opacity:.6;font-variant-numeric:tabular-nums;}
+.toolbar .chip.active{background:var(--ink-0);border-color:var(--ink-0);color:#fff;}
+.toolbar .chip.active:hover{background:var(--ink-0);}
+
+/* ---------- 进度条 ---------- */
+.progress{height:3px;margin-top:12px;background:rgba(0,0,0,.12);border-radius:2px;overflow:hidden;}
+.progress .bar{display:block;height:100%;width:0;background:var(--ink-0);transition:width .3s ease;}
+
+/* ---------- 题目卡片 ---------- */
+.card{
+  position:relative;margin-top:12px;
+  background:#fff;border:var(--hair-thin) solid var(--ink-0);
+  border-radius:20px;padding:20px 20px 26px;
+  animation:pop .25s ease;
+}
+.card::after{  /* 右下角黑猫大徽章 */
+  content:"";position:absolute;right:-12px;bottom:-12px;
+  width:54px;height:54px;border-radius:50%;
+  background:#fff var(--cat) center/40px no-repeat;
+  border:var(--hair-thin) solid var(--ink-0);
+  pointer-events:none;
+}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.qno{font-size:11px;opacity:.55;font-variant-numeric:tabular-nums;}
+.badge{
+  min-width:68px;height:24px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 10px;
+  border:var(--hair-thin) solid var(--ink-0);border-radius:var(--r-pill);
+  font-size:11px;
+}
+
+.qtext{
+  font-size:15px;line-height:30px;font-weight:500;
+  text-align:justify;white-space:pre-wrap;
+  padding-bottom:16px;border-bottom:1px solid #e5e5e5;
+}
+
+/* ---------- 选项 ---------- */
+.options{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+.options.locked .opt{pointer-events:none;cursor:default;}
+.opt{
+  position:relative;display:flex;align-items:center;gap:12px;
+  min-height:52px;padding:8px 30px 8px 14px;
+  background:#fff;border:var(--hair-thin) solid var(--ink-0);border-radius:var(--r-pill);
+  font-size:15px;line-height:1.5;text-align:left;cursor:pointer;
+  transition:all .15s ease;
+}
+.options:not(.locked) .opt:hover{background:#f5f5f5;}
+.opt .letter{
+  flex:none;width:24px;height:24px;border-radius:50%;
+  border:var(--hair-thin) solid var(--ink-0);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+}
+.opt .otext{flex:1;font-size:15px;}
+/* 选中/答对：纯黑填充白字；答错：选中项保持白底；其余淡化 */
+.opt.picked{background:var(--ink-0);border-color:var(--ink-0);color:#fff;}
+.opt.picked .letter{background:#fff;color:var(--ink-0);border-color:#fff;}
+.opt.correct{background:var(--ink-0);border-color:var(--ink-0);color:#fff;}
+.opt.correct .letter{background:#fff;color:var(--ink-0);border-color:#fff;}
+.opt.wrong{background:#fff;border-color:var(--ink-0);color:var(--ink-0);}
+.opt.dim{opacity:.35;}
+
+/* ---------- 反馈气泡 ---------- */
+.feedback{
+  position:relative;margin-top:16px;
+  background:#fff;border:var(--hair) solid var(--ink-0);border-radius:var(--r-bubble);
+  padding:14px 16px;animation:pop .25s ease;
+}
+.feedback::before{  /* 气泡尾巴（朝右下） */
+  content:"";position:absolute;right:22px;bottom:-7px;
+  width:13px;height:13px;background:#fff;
+  border-right:var(--hair) solid var(--ink-0);border-bottom:var(--hair) solid var(--ink-0);
+  transform:rotate(45deg);
+}
+.feedback::after{  /* 内容框猫贴饰 */
+  content:"";position:absolute;top:7px;right:7px;
+  width:22px;height:22px;border-radius:50%;
+  background:#fff var(--cat) center/17px no-repeat;
+  border:var(--hair-thin) solid var(--ink-0);
+  pointer-events:none;
+}
+.fhead{font-size:15px;font-weight:800;padding-right:34px;}
+.fans{margin-top:6px;font-size:13px;line-height:1.7;}
+.fans b{font-weight:900;font-variant-numeric:tabular-nums;}
+
+/* ---------- 解析 / 参考答案 ---------- */
+.explain{margin-top:14px;padding-top:14px;border-top:var(--hair-thin) solid var(--ink-0);animation:pop .25s ease;}
+.exp-tag{
+  display:inline-flex;align-items:center;height:22px;padding:0 10px;
+  border:var(--hair-thin) solid var(--ink-0);border-radius:var(--r-pill);
+  font-size:11px;
+}
+.exp-row{margin-top:8px;font-size:13px;line-height:1.85;text-align:justify;}
+.exp-row p{margin:0 0 4px;}
+.exp-row p:last-child{margin-bottom:0;}
+
+/* ---------- 背诵卡片 ---------- */
+.pt-label{font-size:11px;line-height:1.5;opacity:.55;}
+.pt-title{
+  margin-top:6px;padding-bottom:10px;
+  font-size:17px;line-height:1.5;font-weight:700;
+  border-bottom:1px solid #e5e5e5;
+}
+.pt-body{margin-top:10px;font-size:15px;line-height:1.9;text-align:justify;}
+
+/* ---------- 底部固定操作条 ---------- */
+.actions{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:flex;gap:14px;background:#fff;
+  border-top:1px solid #e5e5e5;
+  padding:8px 16px calc(12px + env(safe-area-inset-bottom));
+}
+.btn{
+  height:52px;border-radius:var(--r-pill);
+  border:var(--hair-thin) solid var(--ink-0);
+  font-size:15px;font-weight:700;cursor:pointer;transition:all .15s ease;
+}
+#prevBtn{width:110px;flex:none;background:#fff;}
+#prevBtn:hover:not(:disabled){background:#f5f5f5;}
+#nextBtn{flex:1;background:var(--ink-0);border-color:var(--ink-0);color:#fff;}
+#nextBtn:hover{background:#1a1a1a;}
+#confirmBtn{width:96px;flex:none;background:var(--ink-0);border-color:var(--ink-0);color:#fff;}
+#confirmBtn:hover:not(:disabled){background:#1a1a1a;}
+.btn:active{transform:scale(.98);}
+.btn:disabled{background:#fff;color:var(--ink-0);opacity:.35;cursor:not-allowed;}
+.actions.has-confirm #prevBtn{width:88px;}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:14px;text-align:center;font-size:11px;opacity:.5;}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(8px);
+  background:var(--ink-0);color:#fff;font-size:13px;
+  padding:9px 16px;border-radius:var(--r-pill);
+  z-index:9999;opacity:0;pointer-events:none;transition:all .2s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:560px){
+  .card{padding:18px 16px 24px;}
+  .card::after{width:48px;height:48px;background-size:36px;}
+  .qtext{line-height:28px;}
+  #prevBtn{width:96px;}
+  .actions.has-confirm #prevBtn{width:80px;}
+}
